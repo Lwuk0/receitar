@@ -32,7 +32,7 @@ func getType(s string) int {
 			return CPF
 		case regPrice.MatchString(s):
 			return Price
-		case regName.MatchString(s):
+		case name(s) != "" || regName.MatchString(s):
 			return Name
 		default:
 			return -1
@@ -97,19 +97,21 @@ func cpf(value string) string {
 }
 
 func name(value string) string {
-	var b strings.Builder
+	trimmed := strings.TrimFunc(value, func(r rune) bool { // remover o que não for letra
+		return !unicode.IsLetter(r)
+	})
 
-	t := norm.NFD.String(value)
+	var builder strings.Builder
+	t := norm.NFD.String(trimmed)
 
-	b.Grow(len(t))
-
+	builder.Grow(len(t))
 	for _, r := range t {
 		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || r == ' ' {
-			b.WriteRune(r)
+			builder.WriteRune(r)
 		}
 	}
 
-	pieces := strings.Fields(b.String())
+	pieces := strings.Fields(builder.String())
 
 	return strings.ToUpper(strings.Join(pieces, " "))
 }
