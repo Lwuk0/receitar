@@ -152,14 +152,17 @@ func saveCSV(path string, rows [][]string) error {
 	writer := csv.NewWriter(file)
 	writer.Comma = ';'
 
-	defer writer.Flush()
-
-	writer.Write([]string{"CPF", "Nome", "Valor"})
-
-	for _, r := range rows {
-		writer.Write(r)
+	if err := writer.Write([]string{"CPF", "Nome", "Valor"}); err != nil {
+		return err
 	}
 
+	for _, r := range rows {
+		if err := writer.Write(r); err != nil {
+			return err
+		}
+	}
+
+	writer.Flush()
 	return writer.Error()
 }
 
