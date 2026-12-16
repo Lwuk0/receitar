@@ -149,8 +149,6 @@ func saveCSV(path string, rows [][]string) error {
 
 	defer file.Close()
 
-	file.Write([]byte {0xEF, 0xBB, 0xBF})
-
 	writer := csv.NewWriter(file)
 	writer.Comma = ';'
 
