@@ -7,6 +7,7 @@ import (
 	"os"
 	"encoding/csv"
 	"path/filepath"
+	"unicode"
 
 	"github.com/xuri/excelize/v2"
 	"github.com/gen2brain/beeep"
